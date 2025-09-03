@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Duel Masters Price Scraper</title>
+    <title>Enhanced Duel Masters Price Scraper</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
     <style>
-        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;margin:0;padding:20px;background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);min-height:100vh}.container{max-width:1200px;margin:0 auto;background:rgba(255,255,255,0.98);border-radius:20px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,0.1);backdrop-filter:blur(10px)}h1{text-align:center;color:#2d3748;font-size:2.5em;margin-bottom:30px;text-shadow:2px 2px 4px rgba(0,0,0,0.1)}.controls{display:flex;gap:15px;margin-bottom:30px;flex-wrap:wrap;align-items:center}button{background:linear-gradient(45deg,#2a5298,#1e3c72);color:white;border:none;padding:12px 24px;border-radius:25px;cursor:pointer;font-size:16px;font-weight:600;transition:all 0.3s ease;box-shadow:0 4px 15px rgba(0,0,0,0.2)}button:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.3)}button:disabled{opacity:0.6;cursor:not-allowed;transform:none}.progress-container{background:#f7fafc;border-radius:10px;padding:15px;margin:20px 0;border-left:4px solid #2a5298}.progress-bar{width:100%;height:20px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;background:linear-gradient(90deg,#2a5298,#1e3c72);transition:width 0.3s ease;border-radius:10px}.summary{background:linear-gradient(135deg,#4299e1,#3182ce);color:white;padding:20px;border-radius:15px;margin:20px 0;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.2)}.summary h3{margin:0 0 10px 0;font-size:1.5em}.summary .total{font-size:2.5em;font-weight:bold;text-shadow:2px 2px 4px rgba(0,0,0,0.3)}table{width:100%;border-collapse:collapse;margin:20px 0;background:white;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,0.1)}th,td{padding:12px;text-align:left;border-bottom:1px solid #e2e8f0}th{background:linear-gradient(135deg,#2a5298,#1e3c72);color:white;font-weight:600;text-transform:uppercase;font-size:0.9em;letter-spacing:1px}tr:hover{background:#f7fafc;transition:background 0.2s ease}.card-name{font-weight:600;color:#2d3748}.status-box{padding:10px;margin:10px 0;border-radius:8px;font-weight:600;background:#bee3f8;color:#2b6cb0;border-left:4px solid #3182ce}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;margin:0;padding:20px;background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);min-height:100vh}.container{max-width:1400px;margin:0 auto;background:rgba(255,255,255,0.98);border-radius:20px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,0.1);backdrop-filter:blur(10px)}h1{text-align:center;color:#2d3748;font-size:2.5em;margin-bottom:30px;text-shadow:2px 2px 4px rgba(0,0,0,0.1)}.controls{display:flex;gap:15px;margin-bottom:30px;flex-wrap:wrap;align-items:center}button{background:linear-gradient(45deg,#2a5298,#1e3c72);color:white;border:none;padding:12px 24px;border-radius:25px;cursor:pointer;font-size:16px;font-weight:600;transition:all 0.3s ease;box-shadow:0 4px 15px rgba(0,0,0,0.2)}button:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.3)}button:disabled{opacity:0.6;cursor:not-allowed;transform:none}.progress-container{background:#f7fafc;border-radius:10px;padding:15px;margin:20px 0;border-left:4px solid #2a5298}.progress-bar{width:100%;height:20px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;background:linear-gradient(90deg,#2a5298,#1e3c72);transition:width 0.3s ease;border-radius:10px}.summary{background:linear-gradient(135deg,#4299e1,#3182ce);color:white;padding:20px;border-radius:15px;margin:20px 0;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.2)}.summary h3{margin:0 0 10px 0;font-size:1.5em}.summary .total{font-size:2.5em;font-weight:bold;text-shadow:2px 2px 4px rgba(0,0,0,0.3)}.summary .stats{display:flex;justify-content:space-around;margin-top:15px;font-size:0.9em}.summary .stat{text-align:center}.summary .stat .number{font-size:1.5em;font-weight:bold;display:block}table{width:100%;border-collapse:collapse;margin:20px 0;background:white;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,0.1)}th,td{padding:12px;text-align:left;border-bottom:1px solid #e2e8f0}th{background:linear-gradient(135deg,#2a5298,#1e3c72);color:white;font-weight:600;text-transform:uppercase;font-size:0.9em;letter-spacing:1px}tr:hover{background:#f7fafc;transition:background 0.2s ease}.card-name{font-weight:600;color:#2d3748}.status-box{padding:10px;margin:10px 0;border-radius:8px;font-weight:600;background:#bee3f8;color:#2b6cb0;border-left:4px solid #3182ce}.notes-cell{max-width:300px;font-size:0.85em;color:#666;word-wrap:break-word}.success{color:#38a169}.error{color:#e53e3e}.no-results{color:#d69e2e}.source-link{color:#3182ce;text-decoration:none;font-weight:500}.source-link:hover{text-decoration:underline}
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🃏 Duel Masters Price Scraper</h1>
+        <h1>🃏 Enhanced Duel Masters Price Scraper</h1>
         <div class="controls">
-            <button id="startScrapingBtn">🔍 Start Price Lookup</button>
+            <button id="startScrapingBtn">🔍 Start Enhanced Price Lookup</button>
         </div>
         <div id="statusBox" class="status-box" style="display: none;"></div>
         <div id="progressContainer" class="progress-container" style="display: none;">
@@ -26,15 +26,35 @@
             <h3>Collection Value Summary</h3>
             <div class="total" id="totalValue">£0.00</div>
             <div id="cardCount">0 cards processed</div>
+            <div class="stats">
+                <div class="stat">
+                    <span class="number" id="successfulCount">0</span>
+                    <span>Successful</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="noResultsCount">0</span>
+                    <span>No Results</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="errorsCount">0</span>
+                    <span>Errors</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="successRate">0%</span>
+                    <span>Success Rate</span>
+                </div>
+            </div>
         </div>
         <div id="tableContainer">
             <table>
                 <thead>
                     <tr>
                         <th>Card Name</th>
-                        <th>Quantity</th>
-                        <th>Average Price</th>
+                        <th>Qty</th>
+                        <th>Avg Price</th>
                         <th>Total Value</th>
+                        <th>Status</th>
+                        <th>Notes</th>
                         <th>Source</th>
                     </tr>
                 </thead>
@@ -55,10 +75,16 @@
         const cardCountEl = document.getElementById('cardCount');
         const statusBox = document.getElementById('statusBox');
 
+        // Enhanced summary elements
+        const successfulCountEl = document.getElementById('successfulCount');
+        const noResultsCountEl = document.getElementById('noResultsCount');
+        const errorsCountEl = document.getElementById('errorsCount');
+        const successRateEl = document.getElementById('successRate');
+
         startBtn.addEventListener('click', () => {
             startBtn.disabled = true;
             statusBox.style.display = 'block';
-            statusBox.textContent = '🚀 Starting the scraping process... Please wait.';
+            statusBox.textContent = '🚀 Starting enhanced scraping process... Check terminal for detailed diagnostics.';
             progressContainer.style.display = 'block';
             summary.style.display = 'none';
             resultsTableBody.innerHTML = '';
@@ -73,14 +99,29 @@
 
         socket.on('card_result', (card) => {
             const row = document.createElement('tr');
+            
+            // Determine status and styling
+            let statusText, statusClass;
+            if (card.success) {
+                statusText = '✅ Found';
+                statusClass = 'success';
+            } else if (card.notes.toLowerCase().includes('error')) {
+                statusText = '❌ Error';
+                statusClass = 'error';
+            } else {
+                statusText = '⚠️ No Results';
+                statusClass = 'no-results';
+            }
+
             row.innerHTML = `
                 <td class="card-name">${card.name}</td>
                 <td>${card.quantity}</td>
                 <td>${card.price}</td>
                 <td><strong>${card.total_value}</strong></td>
+                <td class="${statusClass}">${statusText}</td>
+                <td class="notes-cell">${card.notes}</td>
                 <td>
-                    <a href="${card.sold_url}" target="_blank">Sold</a> | 
-                    <a href="${card.active_url}" target="_blank">Active</a>
+                    <a href="${card.active_url}" target="_blank" class="source-link">eBay Search</a>
                 </td>
             `;
             resultsTableBody.appendChild(row);
@@ -88,16 +129,27 @@
 
         socket.on('scraping_complete', (data) => {
             startBtn.disabled = false;
-            statusBox.textContent = '✅ Scraping complete!';
+            statusBox.textContent = '✅ Enhanced scraping complete! Check terminal for detailed diagnostics.';
             summary.style.display = 'block';
+            
+            // Update main summary
             totalValueEl.textContent = data.total_value;
             cardCountEl.textContent = `${data.card_count} unique cards processed`;
+            
+            // Update detailed stats
+            successfulCountEl.textContent = data.successful || 0;
+            noResultsCountEl.textContent = data.no_results || 0;
+            errorsCountEl.textContent = data.errors || 0;
+            successRateEl.textContent = data.success_rate || '0%';
         });
 
         socket.on('error', (data) => {
             startBtn.disabled = false;
             statusBox.textContent = `❌ ERROR: ${data.message}`;
+            statusBox.style.background = '#fed7d7';
+            statusBox.style.color = '#c53030';
+            statusBox.style.borderColor = '#e53e3e';
         });
     </script>
 </body>
-</html>
+</html> 
